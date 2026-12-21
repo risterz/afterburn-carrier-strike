@@ -5,9 +5,10 @@
   "observability": {
     "enabled": true
   },
-  "pages_build_output_dir": ".",`r`n  "assets": {
+  "pages_build_output_dir": ".",`n  "assets": {
     "directory": "."
   }
 }
+
 
 
