@@ -2,7 +2,7 @@
 
 > **Take the sky back.** A browser-first carrier combat game built for fast sorties, hard choices, and cinematic fleet battles.
 
-[![Play live](https://img.shields.io/badge/PLAY_LIVE-FF6B35?style=for-the-badge&logo=cloudflare&logoColor=white)](https://afterburn-carrier-strike.harisharraz02.workers.dev)
+[![Play live](https://img.shields.io/badge/PLAY_LIVE-FF6B35?style=for-the-badge&logo=cloudflare&logoColor=white)](https://afterburn-carrier-strike.pages.dev)
 [![Deploy with Cloudflare](https://img.shields.io/badge/CLOUDFLARE-PAGES-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://pages.cloudflare.com/)
 
 ![Afterburn II main menu](docs/afterburn-ii-menu.png)
@@ -55,5 +55,6 @@ See `LICENSE`.
 ---
 
 <div align="center">✦ AFTERBURN II // CARRIER STRIKE ✦</div>
+
 
 

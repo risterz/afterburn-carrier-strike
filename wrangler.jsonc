@@ -5,8 +5,9 @@
   "observability": {
     "enabled": true
   },
-  "assets": {
+  "pages_build_output_dir": ".",`r`n  "assets": {
     "directory": "."
   }
 }
+
 
