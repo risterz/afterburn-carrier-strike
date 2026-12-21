@@ -1,6 +1,6 @@
-'use strict'
+﻿'use strict'
 const $=id=>document.getElementById(id)
-const images={"alpine": "alpine.jpg", "breakers": "breakers.png", "chart": "chart.jpg", "coast": "coast.png", "froth": "froth.jpg", "rock": "rock.jpg", "sky": "sky.jpg", "surf": "surf.png", "swell": "swell.png", "titanium": "titanium.jpg", "trees": "trees.png", "vapor": "vapor.png"},radioClips={"ace": "ace.mp3", "air": "air.mp3", "bandits": "bandits.mp3", "beacon": "beacon.mp3", "bonus": "bonus.mp3", "caught": "caught.mp3", "deck": "deck.mp3", "escort": "escort.mp3", "final": "final.mp3", "fire": "fire.mp3", "fleet": "fleet.mp3", "home": "home.mp3", "loss": "loss.mp3", "medic": "medic.mp3", "raft": "raft.mp3", "returning": "returning.mp3", "saved": "saved.mp3", "sea": "sea.mp3", "storm": "storm.mp3", "strait": "strait.mp3", "trace": "trace.mp3", "volcano": "volcano.mp3", "waveoff": "waveoff.mp3", "wind": "wind.mp3"},soundFiles={"blast": "sfx/blast.mp3", "burn": "sfx/burn.mp3", "cannon": "sfx/cannon.mp3", "flare": "sfx/flare.mp3", "heavy": "sfx/heavy.mp3", "idle": "sfx/idle.mp3", "impact": "sfx/impact.mp3", "latch": "sfx/latch.mp3", "launch": "sfx/launch.mp3", "pass": "sfx/pass.mp3", "rain": "sfx/rain.mp3", "roar": "sfx/roar.mp3", "rocket": "sfx/rocket.mp3", "splash": "sfx/splash.mp3", "thunder": "sfx/thunder.mp3"},arsenalFiles={"bloom": "arsenal/bloom.mp3", "bloomgun": "arsenal/bloomgun.mp3", "bloomopen": "arsenal/bloomopen.mp3", "bolt": "arsenal/bolt.mp3", "boltgun": "arsenal/boltgun.mp3", "lynx": "arsenal/lynx.mp3", "lynxburst": "arsenal/lynxburst.mp3", "lynxgun": "arsenal/lynxgun.mp3", "pulse": "arsenal/pulse.mp3", "pulsegun": "arsenal/pulsegun.mp3", "quake": "arsenal/quake.mp3", "quakegun": "arsenal/quakegun.mp3", "tide": "arsenal/tide.mp3", "tidedive": "arsenal/tidedive.mp3", "tidegun": "arsenal/tidegun.mp3"}
+const images={"alpine": "alpine.jpg", "breakers": "breakers.png", "chart": "chart.jpg", "coast": "coast.png", "froth": "froth.jpg", "rock": "rock.jpg", "sky": "sky.jpg", "surf": "surf.png", "swell": "swell.png", "titanium": "titanium.jpg", "trees": "trees.png", "vapor": "vapor.png"},radioClips={"ace": "audio/radio/ace.mp3", "air": "audio/radio/air.mp3", "bandits": "audio/radio/bandits.mp3", "beacon": "audio/radio/beacon.mp3", "bonus": "audio/radio/bonus.mp3", "caught": "audio/radio/caught.mp3", "deck": "audio/radio/deck.mp3", "escort": "audio/radio/escort.mp3", "final": "audio/radio/final.mp3", "fire": "audio/radio/fire.mp3", "fleet": "audio/radio/fleet.mp3", "home": "audio/radio/home.mp3", "loss": "audio/radio/loss.mp3", "medic": "audio/radio/medic.mp3", "raft": "audio/radio/raft.mp3", "returning": "audio/radio/returning.mp3", "saved": "audio/radio/saved.mp3", "sea": "audio/radio/sea.mp3", "storm": "audio/radio/storm.mp3", "strait": "audio/radio/strait.mp3", "trace": "audio/radio/trace.mp3", "volcano": "audio/radio/volcano.mp3", "waveoff": "audio/radio/waveoff.mp3", "wind": "audio/radio/wind.mp3"},soundFiles={"blast": "sfx/blast.mp3", "burn": "sfx/burn.mp3", "cannon": "sfx/cannon.mp3", "flare": "sfx/flare.mp3", "heavy": "sfx/heavy.mp3", "idle": "sfx/idle.mp3", "impact": "sfx/impact.mp3", "latch": "sfx/latch.mp3", "launch": "sfx/launch.mp3", "pass": "sfx/pass.mp3", "rain": "sfx/rain.mp3", "roar": "sfx/roar.mp3", "rocket": "sfx/rocket.mp3", "splash": "sfx/splash.mp3", "thunder": "sfx/thunder.mp3"},arsenalFiles={"bloom": "arsenal/bloom.mp3", "bloomgun": "arsenal/bloomgun.mp3", "bloomopen": "arsenal/bloomopen.mp3", "bolt": "arsenal/bolt.mp3", "boltgun": "arsenal/boltgun.mp3", "lynx": "arsenal/lynx.mp3", "lynxburst": "arsenal/lynxburst.mp3", "lynxgun": "arsenal/lynxgun.mp3", "pulse": "arsenal/pulse.mp3", "pulsegun": "arsenal/pulsegun.mp3", "quake": "arsenal/quake.mp3", "quakegun": "arsenal/quakegun.mp3", "tide": "arsenal/tide.mp3", "tidedive": "arsenal/tidedive.mp3", "tidegun": "arsenal/tidegun.mp3"}
 // Coordinates are metres. Local -Z points down the nose.
 const T=THREE, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), PI=Math.PI
 const clamp=(n,lo=0,hi=1)=>Math.max(lo,Math.min(n,hi))
@@ -657,7 +657,7 @@ const aircraft=[
         mounts:[[3.32,-.59,1.7,3.58],[4.88,-.46,3.2,2.82]]},
     {code:'A-44',name:'Kodiak',role:'Armored assault jet',span:21.4,length:18.4,tip:[10.64,.71,1.14],jet:[2.23,.63,4.84,1.07],trim:0xffaa25,
         speed:276,turn:.79,gun:'40 mm autocannon',muzzles:[[0,-.62,-9.86]],rate:.227,damage:52,heat:.089,
-        weapon:'Quake',type:'Airburst round',hint:'Hits the target and blasts other enemies within 400 m of impact.',ammo:4,reach:2210,cone:.904,lock:1.79,cool:2,velocity:551,power:149,
+        weapon:'Quake',type:'Airburst round',hint:'Hits the target and blasts other enemies within 400Â m of impact.',ammo:4,reach:2210,cone:.904,lock:1.79,cool:2,velocity:551,power:149,
         mounts:[[5.06,-.64,.23,3.34],[7.29,-.43,.74,3.02]]},
     {code:'F-52',name:'Swift',role:'Canard dogfighter',span:11.8,length:16.4,tip:[5.85,.19,3.13],jet:[0,.02,6.55,1.04],trim:0x9bde44,
         speed:349,turn:1.41,gun:'15 mm chain gun',muzzles:[[-1.37,.06,-4.03]],rate:.041,damage:10,heat:.019,
@@ -702,7 +702,7 @@ function selectJet(spec){
     $('speedScale').style.width=100*spec.speed/Math.max(...aircraft.map(a=>a.speed))+'%'
     $('turnScale').style.width=100*spec.turn/Math.max(...aircraft.map(a=>a.turn))+'%'
     $('airGun').textContent=spec.gun
-    $('airWeapon').textContent=spec.ammo+' × '+spec.weapon+'  /  '+spec.type
+    $('airWeapon').textContent=spec.ammo+' Ã— '+spec.weapon+'  /  '+spec.type
     $('weaponNote').textContent=spec.hint
     refreshSpeakers()
     $('jetCode').textContent=$('homeCode').textContent=spec.code
@@ -2911,7 +2911,7 @@ function refreshInstruments(f){
     rect(0,222,448,42)
     label('KM/H',62,26,22,cyan)
     label('ALT M',389,26,22,cyan)
-    label(String((360+Math.round(f.heading*180/PI)%360)%360).padStart(3,'0')+'°',224,27,28)
+    label(String((360+Math.round(f.heading*180/PI)%360)%360).padStart(3,'0')+'Â°',224,27,28)
     rect(0,95,129,64)
     rect(319,95,129,64)
     label(Math.round(f.speed*3.6),64,142,43)
@@ -4928,7 +4928,7 @@ function approachHUD(s,small,touch){
     plate(W/2-barW*.5,barY-14*s,barW,49*s,'#051a2cbf')
     text(msg,W/2,barY+1*s,14*s,final&&!f.gear?red:cue)
     const prompt=f.assist?'ASSIST ON':'MANUAL'
-    text(touch?prompt:prompt+'    •    H  ASSIST    /    G  GEAR',W/2,barY+21*s,12*s,snow)
+    text(touch?prompt:prompt+'    â€¢    H  ASSIST    /    G  GEAR',W/2,barY+21*s,12*s,snow)
     if(final){
         const delta=p.y-deckLevel-(p.z-wireZ)*glide
         const dx=W/2+clamp(-p.x*2.7,-99,99)*s,y=H*(small?.262:.239)
@@ -4936,7 +4936,7 @@ function approachHUD(s,small,touch){
         trace([[W/2,y-6*s],[W/2,y+6*s]],snow)
         trace([[dx-5,y+6],[dx,y],[dx+5,y+6]],cue,3)
         const high=delta>5,low=delta<-5
-        const hint=high?'HIGH   •   DESCEND':low?'LOW   •   CLIMB':'ON GLIDE PATH'
+        const hint=high?'HIGH   â€¢   DESCEND':low?'LOW   â€¢   CLIMB':'ON GLIDE PATH'
         text(hint,W/2,y+22*s,13*s,high||low?hot:green)
     }
 }
@@ -5151,52 +5151,52 @@ const story=[
         scene:'Three pilots vanished over Kestrel at 04:16. The tower logged a safe landing for all three. From the deck of Resolute, you can see their empty parking spots.',
         brief:'Fly to the relay on Kestrel Island. Press Space in the gold zone to scan the last transmission.',
         calls:[['Commander Vale','Vanguard Seven, Echo missed their check-in. Find out who cleared them to land.'],['Tower','One signal left on the ridge. Get close and scan the relay.']],
-        reward:'Flight recorder · Last known route'},
+        reward:'Flight recorder Â· Last known route'},
     {name:'Through the eye',icon:'wind',cue:'trace',type:'gate',path:[V(-5200,1220,-6840),V(-8700,870,-10200),V(-9250,810,-15200)],
         scene:'The landing call is a recording from yesterday. Three radar returns lead north into a storm. Someone wants the search called off.',
         brief:'Trace the radar returns by flying through three gold gates in order over North Pass.',
-        calls:[['Tower','The same cough, the same static. Somebody played yesterday’s landing call.'],['Commander Vale','I marked three radar returns in the storm. Follow them north.']],
-        reward:'Three signal gates · North Pass'},
+        calls:[['Tower','The same cough, the same static. Somebody played yesterdayâ€™s landing call.'],['Commander Vale','I marked three radar returns in the storm. Follow them north.']],
+        reward:'Three signal gates Â· North Pass'},
     {name:'A voice on the ice',icon:'medic',cue:'raft',type:'drop',path:[V(-5100,360,-19600)],
         scene:'A hand radio breaks through the storm. Inez, Echo Three, is drifting off the ice shelf. She has a flare, a dying battery and a warning.',
         brief:'Find the orange smoke off Frostfall. Descend below 850 m and drop a survival kit with Space.',
-        calls:[['Inez  /  Echo Three','I see your lights! My raft is south of the ice. I’ve got one flare left.'],['Inez  /  Echo Three','The beacon sent us straight into an ambush. My wingmen broke east.']],
-        reward:'Survival kit · Frostfall'},
+        calls:[['Inez  /  Echo Three','I see your lights! My raft is south of the ice. Iâ€™ve got one flare left.'],['Inez  /  Echo Three','The beacon sent us straight into an ambush. My wingmen broke east.']],
+        reward:'Survival kit Â· Frostfall'},
     {name:'Cold pursuit',icon:'combat',cue:'saved',type:'air',path:[V(5200,910,-17100)],
-        scene:'The rescue crew has Inez’s position. Her two wingmen have burned through their ammunition, and a pair of fighters is closing over Mirror Sound.',
+        scene:'The rescue crew has Inezâ€™s position. Her two wingmen have burned through their ammunition, and a pair of fighters is closing over Mirror Sound.',
         brief:'Intercept both pursuers. Fire on a green lock and use flares to evade incoming missiles.',
-        calls:[['Inez  /  Echo Three','Kit received. Go get the others, Seven. I’ll wait here for the rescue crew.'],['Echo Lead','Two on our tail. We’re out of rounds. Can you shake them?']],
-        reward:'Rescue both wingmen · Mirror Sound'},
+        calls:[['Inez  /  Echo Three','Kit received. Go get the others, Seven. Iâ€™ll wait here for the rescue crew.'],['Echo Lead','Two on our tail. Weâ€™re out of rounds. Can you shake them?']],
+        reward:'Rescue both wingmen Â· Mirror Sound'},
     {name:'Blockade',icon:'deckMark',cue:'escort',type:'sea',path:[V(17680,610,-8950)],
         scene:'Echo rejoins your formation. The rescue crew has picked up Inez, but a destroyer stands between their boat and the only port still open.',
         brief:'Sink the destroyer in Lantern Strait. Keep the ship in sight until your lock turns green.',
-        calls:[['Echo Lead','We’re on your wing. Inez is aboard the rescue boat.'],['Commander Vale','The boat needs a clear run through Lantern Strait. Take out that destroyer.']],
-        reward:'Open the passage · Lantern Strait'},
+        calls:[['Echo Lead','Weâ€™re on your wing. Inez is aboard the rescue boat.'],['Commander Vale','The boat needs a clear run through Lantern Strait. Take out that destroyer.']],
+        reward:'Open the passage Â· Lantern Strait'},
     {name:'Bring them home',icon:'plane',cue:'returning',type:'home',path:[V(0,590,baseZ)],
         scene:'The rescue boat clears the strait. Echo is low on fuel. The carrier broadcasts a new approach code, but you know better than to trust a recording.',
         brief:'Lead Echo back to CNS Resolute. Landing assist takes over near the carrier. Stay on approach until you catch the wire.',
-        calls:[['Echo Lead','How do we know that’s our carrier calling?'],['Commander Vale','Seven, you still owe me a coffee. Try putting that on a recording. Bring them home.']],
-        reward:'Unlock · Aurora airframe finish'},
+        calls:[['Echo Lead','How do we know thatâ€™s our carrier calling?'],['Commander Vale','Seven, you still owe me a coffee. Try putting that on a recording. Bring them home.']],
+        reward:'Unlock Â· Aurora airframe finish'},
     {name:'Ghost signal',icon:'radio',type:'scan',path:[V(14200,540,1500),V(17400,510,-2750)],
         scene:'At dawn, Echo Three calls for help again. Inez is safe at the hospital, watching a rescue plane taxi outside. Its pilots are following the same false beacon.',
-        brief:'Scan both flashing buoys in Lantern Strait with Space. Their signals will reveal the rescue plane’s true position.',
-        calls:[['Inez  /  Echo Three','That’s my voice on the emergency channel. I never sent that call.'],['Tower','Rescue flight Lark is following it. Scan both buoys so we can triangulate her.']],
-        reward:'Two signal fixes · Lantern Strait'},
+        brief:'Scan both flashing buoys in Lantern Strait with Space. Their signals will reveal the rescue planeâ€™s true position.',
+        calls:[['Inez  /  Echo Three','Thatâ€™s my voice on the emergency channel. I never sent that call.'],['Tower','Rescue flight Lark is following it. Scan both buoys so we can triangulate her.']],
+        reward:'Two signal fixes Â· Lantern Strait'},
     {name:'Blind approach',icon:'plane',type:'escort',path:[V(18600,980,-8100)],
         scene:'Lark has been circling over the strait with six patients on board. The crew can see your navigation lights, but their radios are jammed.',
         brief:'Join the white rescue plane. Stay within 650 m for 12 seconds to pass a safe route over the short-range link.',
         calls:[['Tower','Contact! White twin-prop ahead. Lark can only receive you at close range.'],['Inez  /  Echo Three','Hold formation until the route transfers. Give them a light to follow.']],
-        reward:'Transfer the route · 12 seconds in formation'},
+        reward:'Transfer the route Â· 12 seconds in formation'},
     {name:'Black Kite',icon:'combat',type:'air',wave:3,count:3,path:[V(19300,1250,3200)],
         scene:'The interference follows a fighter with black wings. The pilot calls himself Kite. He has been using stolen distress calls to draw rescue crews into open water.',
         brief:'Defeat Kite and his two escorts over Beacon Bay. Watch your missile warning and use flares.',
         calls:[['Lark','Route received. The jamming gets louder every time that black jet passes.'],['Kite','Vanguard Seven. How many times will you answer the same cry for help?']],
-        reward:'Silence the jammer · Ace and two escorts'},
+        reward:'Silence the jammer Â· Ace and two escorts'},
     {name:'First light',icon:'deckMark',type:'home',path:[V(0,590,baseZ)],
         scene:'For the first time in hours the emergency frequency is quiet. Lark is on final approach at the hospital. One last landing will bring everyone home.',
         brief:'Return to CNS Resolute and catch the wire. Landing assist engages when you reach the carrier.',
         calls:[['Lark','All six patients are on the ground. We kept your lights in sight the whole way.'],['Inez  /  Echo Three','I heard what Kite asked you. Tell him we answer every time.']],
-        reward:'Unlock · Ember airframe finish'}
+        reward:'Unlock Â· Ember airframe finish'}
 ]
 const actBreak=6
 const actName=i=>i<actBreak?'The lost wing':'False dawn'
@@ -5204,21 +5204,21 @@ const numberTag=n=>String(n).padStart(2,'0')
 const jobs=[
     {name:'Into the ash',icon:'volcano',cue:'volcano',type:'scan',path:[V(-22400,1840,1340)],
         brief:'A volcano on Cinder Isle has started venting. Scan the plume above the crater with Space to help the fleet chart a safe approach.',
-        reward:'Upgrade · Flares recharge in 3 seconds'},
+        reward:'Upgrade Â· Flares recharge in 3 seconds'},
     {name:'Wind runner',icon:'wind',cue:'wind',type:'gate',path:[V(-5800,375,20050),V(-2200,310,19300),V(2740,285,21000)],
         brief:'Test the new engine tune over the Sunward Keys. Fly through three low gates between the offshore turbines.',
-        reward:'Upgrade · 20% faster afterburner'},
+        reward:'Upgrade Â· 20% faster afterburner'},
     {name:'Lifeline',icon:'medic',cue:'medic',type:'drop',path:[V(19550,380,12200)],
         brief:'The offshore station lost its supply boat. Cross the helipad below 850 m and drop the medical crate with Space.',
-        reward:'Upgrade · Hull repairs between battles'},
+        reward:'Upgrade Â· Hull repairs between battles'},
     {name:'Island post',icon:'plane',type:'escort',path:[V(-18500,1140,9500)],
         brief:'A mail plane carrying spare guidance chips lost its navigation instruments. Stay within 650 m for 12 seconds to send it a new route.',
-        calls:[['Post Six','I’ve been past this headland three times. Can I borrow your flight plan?']],
-        reward:'Upgrade · Guided weapons rearm in 6 seconds'},
+        calls:[['Post Six','Iâ€™ve been past this headland three times. Can I borrow your flight plan?']],
+        reward:'Upgrade Â· Guided weapons rearm in 6 seconds'},
     {name:'Night watch',icon:'combat',type:'air',wave:2,count:3,path:[V(-17200,1150,-8200)],
         brief:'Three raiders are hunting the night ferry west of North Pass. Find the patrol and clear the crossing before the ferry sails.',
-        calls:[['Harbor master','Three raiders over the ferry lane. We’re holding everyone at the pier.']],
-        reward:'Upgrade · 25% faster weapon locks'}
+        calls:[['Harbor master','Three raiders over the ferry lane. Weâ€™re holding everyone at the pier.']],
+        reward:'Upgrade Â· 25% faster weapon locks'}
 ]
 const freeFlight=jobs.length+1
 const rearmTime=()=>flight.adventure&&(voyage.done&8)?6:8.5
@@ -5289,7 +5289,7 @@ function openStory(){
         const b=document.createElement('button'),done=i<voyage.chapter,locked=i>voyage.chapter
         b.disabled=locked
         b.title=q.name+(locked?' (locked)':done?' (completed)':'')
-        b.setAttribute('aria-label','Chapter '+(i+1)+' · '+b.title)
+        b.setAttribute('aria-label','Chapter '+(i+1)+' Â· '+b.title)
         b.innerHTML=numberTag(i+1)+(locked?icon('locked'):done?icon('done'):icon('plane'))
         if(done)b.className='cleared'
         b.onclick=()=>{chime();showChapter(i)}
@@ -5412,7 +5412,7 @@ function refreshChart(){
         base?base.name+' air base. Land for repairs, fuel and weapons, or begin a flyover. H toggles landing assist.':
         plotted?'Fly to your waypoint. Open the map at any time to change course.':'Select a blue air base for a flyover or tap the map to plot your own route.'
     $('briefing').textContent=q&&!replay&&!revisit?instructions(q):description
-    $('reward').textContent=q?(q.path.length>1&&!revisit?'Step '+(voyage.legs[selected]+1)+' / '+q.path.length+'   ·   ':'')+q.reward:base?'Runway '+runwayNumber(base)+'   /   Services open':'54 × 54 km   /   Open skies'
+    $('reward').textContent=q?(q.path.length>1&&!revisit?'Step '+(voyage.legs[selected]+1)+' / '+q.path.length+'   Â·   ':'')+q.reward:base?'Runway '+runwayNumber(base)+'   /   Services open':'54 Ã— 54 km   /   Open skies'
     $('depart').firstChild.textContent=replay?'Replay story':inFlight?(voyage.track===selected?'Resume flight':'Set course'):voyage.location?'Continue flight':'Begin flight'
     if(base)$('depart').firstChild.textContent='Fly over'
     $('closeChart').textContent=inFlight?'Cancel':'Back'
@@ -6805,7 +6805,7 @@ function renderFilm(){
         plate(0,0,W,y,'#030910')
         plate(0,y+height,W,H-y-height,'#030910')
         $('transmission').hidden=true
-        text('ACTION CAM   /   0.35×',16,by+18,13,ice,'left')
+        text('ACTION CAM   /   0.35Ã—',16,by+18,13,ice,'left')
         text(label,bx+bw/2,by+18,13,hot)
     }else{
         ctx.strokeStyle='#aad9edac'
@@ -7174,7 +7174,7 @@ function runwayHUD(){
     plate(left,y-26,w,82,'#041426d9')
     plate(left,y-26,3,82,hot)
     const title={pattern:'APPROACH',final:'FINAL',rollout:'BRAKING',service:a.service<6?'SERVICING':'READY',runup:'TAKEOFF'}
-    text(b.name.toUpperCase()+'   /   '+runwayNumber(b)+'    ·    '+title[f.phase],x,y-7,W<440?14:16,snow)
+    text(b.name.toUpperCase()+'   /   '+runwayNumber(b)+'    Â·    '+title[f.phase],x,y-7,W<440?14:16,snow)
     const status=service?'FUEL '+Math.round(f.fuel)+'%    HULL '+Math.round(f.hp)+'%    '+f.missiles+' / '+activeJet.ammo+' STORES':
         Math.round(f.speed*3.6)+' KM/H     '+Math.round(p.y-a.deck)+' M     '+(f.gear?'GEAR DOWN':'GEAR UP')
     text(status,x,y+18,13,ice)
@@ -8173,4 +8173,5 @@ boot().catch(error=>{
     console.error(error)
     $('loading').textContent='Unable to initialize the 3D scene. Enable graphics acceleration in Chrome or Edge and reload.'
 })
+
 
