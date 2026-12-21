@@ -5,6 +5,8 @@
 [![Play live](https://img.shields.io/badge/PLAY_LIVE-FF6B35?style=for-the-badge&logo=cloudflare&logoColor=white)](https://risterz.github.io/afterburn-carrier-strike/)
 [![Deploy with Cloudflare](https://img.shields.io/badge/CLOUDFLARE-PAGES-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://pages.cloudflare.com/)
 
+![Afterburn II main menu](docs/afterburn-ii-menu.png)
+
 ## ✦ What is this?
 
 `AFTERBURN II` is a self-contained HTML5 flight-combat experience. Launch from the carrier, master a mixed aircraft roster, and survive the Kestrel Archipelago campaign.
@@ -53,3 +55,4 @@ See `LICENSE`.
 ---
 
 <div align="center">✦ AFTERBURN II // CARRIER STRIKE ✦</div>
+
