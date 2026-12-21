@@ -2,13 +2,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "afterburn-carrier-strike",
   "compatibility_date": "2026-12-16",
+  "pages_build_output_dir": ".",
+  "assets": {
+    "directory": "."
+  },
   "observability": {
     "enabled": true
-  },
-  "pages_build_output_dir": ".",`n  "assets": {
-    "directory": "."
   }
 }
-
-
-
