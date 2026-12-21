@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>AFTERBURN II | Made by Risterz</title>
+<meta name="author" content="Risterz">
+<meta name="theme-color" content="#071321">
+<meta name="description" content="Fly twelve aircraft across the Kestrel Archipelago. Try a railgun, split seekers, attack drones and sonar-guided weapons in Fleet Battle and two story acts.">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2 12h2m16 0h2M12 2v2m0 16v2M7.5 16.5l3-6 6-3-3 6z"/></symbol>
+<symbol id="combat" viewBox="0 0 24 24"><path d="m2 6 10 5 10-5M2 12l10 5 10-5M12 2v5m0 12v3"/></symbol>
+<symbol id="radio" viewBox="0 0 24 24"><path d="m7 21 5-11 5 11m-8-3h6M8 6a5 5 0 0 0 0 7m8 0a5 5 0 0 0 0-7M5 3a9 9 0 0 0 0 13m14 0a9 9 0 0 0 0-13"/><circle cx="12" cy="9.5" r="1"/></symbol>
+<symbol id="volcano" viewBox="0 0 24 24"><path d="m2 20 7-12 4 1 2-1 7 12ZM6 14l4-1 3 2 2-2 4 2M9 5 7 2m6 4 1-5m2 4 3-2"/></symbol>
+<symbol id="medic" viewBox="0 0 24 24"><path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z"/></symbol>
+<symbol id="wind" viewBox="0 0 24 24"><path d="M2 8h11a3 3 0 1 0-3-3M4 12h15a2.5 2.5 0 1 0-2.5-2.5M2 16h10a3 3 0 1 1-3 3"/></symbol>
+<symbol id="done" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="locked" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="deckMark" viewBox="0 0 24 24"><path d="m2 7 7 4 11 2c2 1 1 3-1 3l-12-2-4-3zm8 4 1-7 2 1 1 7M2 20h20"/></symbol>
+<symbol id="insignia" viewBox="0 0 76 38">
+<path fill="currentColor" d="M0 3h26l6 6H11zm14 9h17l-3 5H21zm10 8h6l-1 4zm52-17H50l-6 6h21zM62 12H45l3 5h7zM52 20h-6l1 4z"/>
+<path fill="#ff7029" d="M38 0 48 31 38 24 28 31z"/><path fill="currentColor" d="m38 28 5 4-5 6-5-6z"/>
+</symbol>
+<symbol id="arrows" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-14 7 7-7 7"/></symbol>
+<symbol id="plane" viewBox="0 0 24 24"><path d="M10.3 9.3 11 4l1-2 1 2 .7 5.3 8 6.2v1.6l-8-2.1-.4 4.2 2.5 2.3v.7L12 21l-3.8 1.2v-.7l2.5-2.3-.4-4.2-8 2.1v-1.6z"/></symbol>
+<symbol id="keys" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M15.5 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M10 4v6H4m10-6v6h6m0 4h-6v6M4 14h6v6"/></symbol>
+<symbol id="loc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 0v7m0 10v7M0 12h7m10 0h7"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+<symbol id="backArrow" viewBox="0 0 24 24"><path d="M4 12h17M12 4l-8 8 8 8"/></symbol>
+</defs></svg>
+<canvas id="flight" aria-hidden="true"></canvas><canvas id="hud" aria-label="Combat flight display"></canvas>
+<div id="shade"></div>
+<header>
+    <div class="brand"><svg><use href="#insignia"/></svg>VANGUARD <span>/</span> 07</div>
+    <nav>
+        <button class="icon" id="settingsBtn" title="Flight settings" aria-label="Flight settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h4m4 0h12M2 12h12m4 0h4M2 19h6m4 0h10"/><circle cx="8" cy="5" r="2.2"/><circle cx="16" cy="12" r="2.2"/><circle cx="10" cy="19" r="2.2"/></svg></button>
+        <button class="icon" id="sound" title="Mute audio (M)" aria-label="Mute audio"><svg><use href="#speaker"/></svg></button>
+        <button class="icon" id="screen" title="Full screen" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+    </nav>
+</header>
+<main id="home">
+    <div class="eyebrow">The lost wing</div>
+    <h1 aria-label="Afterburn II">
+    <svg viewBox="0 0 681 99" role="img" aria-label="Afterburn" fill="currentColor" fill-rule="evenodd">
+    <g transform="translate(21 1) skewX(-12)">
+    <path d="M-1 96 19 0h40l15 96H47l-2-16H28l-3 16z M31 60h12l-5-40z"/>
+    <path d="M79 96V0h60v22h-34v18h29v21h-29v35z"/>
+    <path d="M144 0h66v22h-20v74h-26V22h-20z"/>
+    <path d="M216 0h61v21h-35v16h31v20h-31v18h35v21h-61z"/>
+    <path id="type-r" d="M284 0h54l13 12v41l-12 10 15 33h-28l-12-31h-4v31h-26zM310 21v24h12l3-3V24l-3-3z"/>
+    <path d="M360 0h54l12 11v29l-9 7 11 9v29l-12 11h-56z M386 20v18h12l3-3V23l-3-3zM386 57v19h13l3-3V60l-3-3z"/>
+    <path d="M435 0h26v72l3 3h10l3-3V0h26v84l-13 12h-42l-13-12z"/>
+    <use href="#type-r" x="227"/>
+    <path d="M587 96V0h26l22 48V0h24v96h-26l-22-47v47z"/>
+    </g></svg><svg class="two" viewBox="0 0 84 99" aria-hidden="true"><path fill="currentColor" d="M21 1H48L28 97H1ZM57 1H84L64 97H37Z"/></svg></h1>
+    <div class="actions">
+        <button id="campaign" class="primary">Story mode <svg><use href="#plane"/></svg></button>
+        <button id="adventure" class="line"><svg><use href="#compass"/></svg>Quest map</button>
+        <button id="start" class="line"><svg><use href="#combat"/></svg>Carrier strike</button>
+        <button id="armada" class="line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12l10-4 10 4-3 6-7-2-7 2zM6 10V6h12v4M12 6V2M2 21l5-1 5 1 5-1 5 1"/></svg>Fleet battle</button>
+        <button id="practice" class="line"><svg><use href="#deckMark"/></svg>Landing practice</button>
+        <button id="inspect" class="line"><svg><use href="#plane"/></svg>Hangar <span id="homeCode"></span></button>
+        <button id="controls" class="line"><svg><use href="#keys"/></svg>Controls</button>
+    </div>
+</main>
+<footer>
+    <div><svg><use href="#loc"/></svg>CNS Resolute <i></i> Kestrel Strait</div>
+    <div class="maker" aria-label="Made by Risterz">Made by <b>Risterz</b></div>
+    <div class="type"><span id="jetCode"></span><b id="jetName"></b><em></em></div>
+</footer>
+<section id="campaignPanel" hidden aria-label="Story mode">
+    <div class="campaignTop">
+        <button id="leaveStory"><svg><use href="#backArrow"/></svg>Main menu</button>
+        <div class="brand"><svg><use href="#insignia"/></svg>Story mode</div>
+    </div>
+    <div id="storyBrief" aria-live="polite">
+        <div class="eyebrow" id="episode"></div>
+        <h2 id="missionName"></h2>
+        <p id="missionStory"></p>
+        <div id="orders"><span id="missionIcon"></span><div><strong id="orderLabel">Objective</strong><p id="missionOrder"></p></div></div>
+        <div class="storyActions">
+            <button class="primary" id="launchStory"><span></span><svg><use href="#plane"/></svg></button>
+            <button id="storyMap" class="line"><svg><use href="#compass"/></svg>Quest map</button>
+        </div>
+    </div>
+    <div id="chapters" role="group" aria-label="Chapter briefings">
+        <div class="act"><b>Act I <span>The lost wing</span></b><div id="firstAct"></div></div>
+        <div class="act"><b>Act II <span>False dawn</span></b><div id="secondAct"></div></div>
+    </div>
+</section>
+<div id="transmission" role="status" hidden><strong id="sender"></strong><span id="speech"></span></div>
+<section id="viewer" hidden aria-label="Aircraft hangar">
+    <div id="airInfo" aria-live="polite" aria-atomic="true">
+        <div class="eyebrow">Hangar <span id="airNumber"></span></div>
+        <h2 id="airName"></h2>
+        <div id="airRole"></div>
+        <div id="airSize"></div>
+        <div class="stats">
+            <div>Boost <b id="airSpeed"></b><i><em id="speedScale"></em></i></div>
+            <div>Handling <b id="airTurn"></b><i><em id="turnScale"></em></i></div>
+        </div>
+        <div class="armament">
+            <div><kbd>F</kbd><b id="airWeapon"></b><button id="testWeapon" class="listen" type="button"><svg aria-hidden="true"><use href="#speaker"/></svg></button></div>
+            <p id="weaponNote"></p>
+            <div><kbd>Space</kbd><b id="airGun"></b><button id="testGun" class="listen" type="button"><svg aria-hidden="true"><use href="#speaker"/></svg></button></div>
+        </div>
+    </div>
+    <div id="liveries" role="group" aria-label="Airframe finish">
+        <button class="swatch active" title="Titanium" aria-label="Titanium" aria-pressed="true"></button>
+        <button class="swatch" title="Midnight" aria-label="Midnight" aria-pressed="false"></button>
+        <button class="swatch" title="Sandstorm" aria-label="Sandstorm" aria-pressed="false"></button>
+        <button class="swatch" id="aurora" title="Aurora" aria-label="Aurora" aria-pressed="false" hidden></button>
+        <button class="swatch" id="ember" title="Ember" aria-label="Ember" aria-pressed="false" hidden></button>
+        <span id="finish">Titanium</span>
+    </div>
+    <div id="roster" role="group" aria-label="Select aircraft"></div>
+    <button class="primary" id="back">Use aircraft <svg><use href="#plane"/></svg></button>
+    <div class="drag">Drag to rotate &nbsp; / &nbsp; Scroll to zoom</div>
+</section>
+<section id="chart" hidden aria-label="Quest map">
+    <div id="atlas">
+        <div id="plot">
+            <canvas id="seaChart" aria-label="Kestrel archipelago. Select a quest or tap the map to set a flight waypoint."></canvas>
+            <div id="pins"></div>
+        </div>
+        <div class="chartTitle"><svg><use href="#insignia"/></svg>Kestrel <span>Archipelago</span></div>
+        <div class="mapHint">Select a quest or tap the map to set a waypoint</div>
+    </div>
+    <div id="brief">
+        <div class="eyebrow">Quest map</div>
+        <h2 id="mapAct">The lost wing</h2>
+        <div id="progress"></div>
+        <div class="groupTitle">Story quest <span id="chapter"></span></div>
+        <div id="story"></div>
+        <div class="groupTitle">Side quests <span id="sideCount"></span></div>
+        <div id="jobs"></div>
+        <div id="explore"></div>
+        <div aria-live="polite" id="details">
+            <p id="briefing"></p><div id="reward"></div>
+        </div>
+        <button id="guideToggle" role="switch" aria-checked="true">Guided flight <span>On</span></button>
+        <button id="landHere" class="line" hidden>Land &amp; service</button>
+        <div id="chartActions">
+            <button id="depart" class="primary"><span>Begin flight</span><svg><use href="#plane"/></svg></button>
+            <button id="closeChart" class="line">Back</button>
+        </div>
+        <small id="saveHint"></small>
+    </div>
+</section>
+<div id="panel" hidden>
+    <section id="help" role="dialog" aria-labelledby="how" aria-modal="true" hidden>
+        <div class="eyebrow">Flight manual</div><h2 id="how">Controls</h2>
+        <p><strong>Story mode</strong> · Follow the gold marker through two acts. Press Space in the marked zone to scan or drop supplies. For escorts, stay within 650 m of the transport. Use F on a green lock and X for flares.</p>
+        <p><strong>Quest map</strong> · Press M to choose a side quest or plot a free flight. Select the story quest to return. H toggles guided flight. Use WASD for manual control, or turn the guide off to steer with the mouse.</p>
+        <p><strong>Hangar</strong> · Choose one of 12 aircraft for all flight modes. Drag to inspect it. Tap either speaker to hear its weapons. Your selection is saved on this device.</p>
+        <p><strong>Carrier Strike</strong> · Launch from Resolute. Protect the carrier through three waves and sink three destroyers. Manta can sink a destroyer in one hit.</p>
+        <p><strong>Weapons</strong> · Hold Space for the cannon. Press F on a green lock for your special weapon. Cipher can also fire F without a lock to clear incoming missiles.</p>
+        <p><strong>Fleet battle</strong> · Protect the moving carrier and sink six vessels. A red carrier sends reinforcements. Marlin can track submerged submarines with sonar. Other aircraft must wait for them to surface. Press Z to switch your wingmen between intercept, cover and focus fire. Aiming for a destroyer’s magazine stops its missile launches.</p>
+        <p><strong>Damage</strong> · Separate engines, fuel tanks, wings and hydraulic lines can fail. Release the airbrake and lower the nose to recover from a stall. Ease off hard turns when your vision narrows.</p>
+        <p><strong>Rescue</strong> · Hold J for one second after critical damage or in free flight. Steer the parachute with WASD or the stick. Aim for the cyan circle and signal with Space or the flare button for a faster pickup. Rescue ends the sortie.</p>
+        <p><strong>Flight settings</strong> · Open the sliders on the main menu or pause to change sound, time of day and the action camera. Press V during a shot to expand the feed. Press again to return to flight view.</p>
+        <p><strong>Airbases</strong> · Select a blue jet on the map and choose Land &amp; service. In adventure flights, B requests landing at the nearest airbase outside combat. H switches between manual and assisted approach, G lowers the gear and B cancels the approach. Touch down level at 200–355 km/h. Press Space after service to take off.</p>
+        <p>Follow the cyan marker back to the stern. Match the glide path, lower the gear and touch down on the centreline at 200–370 km/h. Press H for a hands-free recovery.</p>
+        <div class="bindings">
+        <div>Steer <b>Mouse / arrows</b></div><div>Climb / dive<b>W / S</b></div>
+        <div>Bank left / right<b>A / D</b></div><div>Fine yaw<b>Q / E</b></div>
+        <div>Afterburner<b>Shift</b></div><div>Airbrake<b>Ctrl</b></div>
+        <div>Gun<b>Left click / Space</b></div><div>Special weapon<b>Right click / F</b></div>
+        <div>Flares<b>X</b></div><div>Cycle target<b>Tab</b></div>
+        <div>Cockpit / chase<b>C</b></div><div>Catapult<b>Space / Shift</b></div>
+        <div>Gear and hook<b>G</b></div><div>Landing assist<b>H</b></div>
+        <div>Airbase landing<b>B</b></div><div>Wing orders<b>Z</b></div>
+        <div>Eject<b>Hold J</b></div><div>Rescue flare<b>Space</b></div>
+        <div>Map / sound outside adventure<b>M</b></div><div>Pause<b>Esc / P</b></div>
+        </div>
+        <button class="line" id="close"><svg><use href="#backArrow"/></svg>Back</button>
+    </section>
+    <section id="result" role="dialog" aria-labelledby="status" aria-modal="true" hidden>
+        <div class="eyebrow" id="sortieTitle">Operation Breakwater</div><h2 id="status"></h2><p id="report"></p>
+        <div class="actions">
+            <button id="go" class="primary"><span></span></button>
+            <button id="logbook" class="line" hidden>Flight map</button>
+            <button id="retry" class="line">Restart mission</button>
+            <button id="pauseSettings" class="line" aria-haspopup="dialog">Flight settings</button>
+            <button id="manual" class="line">Controls</button>
+            <button id="quit" class="line">Main menu</button>
+        </div>
+    </section>
+</div>
+<dialog id="settings" aria-labelledby="settingsTitle">
+    <div class="eyebrow">Vanguard &nbsp; / &nbsp; 07</div>
+    <h2 id="settingsTitle">Flight settings</h2>
+    <div class="settingLine"><span>Audio</span><button id="mixToggle" role="switch" aria-checked="true">On</button></div>
+    <div id="mixer"></div>
+    <label class="settingLine" for="detailMode">Graphics
+        <select id="detailMode"><option value="auto">Automatic</option><option value="low">Performance</option><option value="medium">Balanced</option><option value="high">High</option></select>
+    </label>
+    <label class="settingLine" for="dayMode">Time of day
+        <select id="dayMode"><option value="cycle">Live cycle</option><option value="dawn">Dawn</option><option value="noon">Midday</option><option value="sunset">Sunset</option><option value="night">Night</option></select>
+    </label>
+    <label class="settingLine" for="filmMode">Action camera
+        <select id="filmMode"><option value="inset">Auto inset</option><option value="manual">Manual</option><option value="off">Off</option></select>
+    </label>
+    <p id="settingHint">Automatic adjusts graphics as you fly. A full day lasts eight minutes. Tap the action camera or press V to switch views.</p>
+    <div class="settingButtons"><button class="line" id="defaults">Reset defaults</button><button class="primary" id="settingsDone" autofocus>Done</button></div>
+</dialog>
+<button id="filmBtn" hidden aria-label="Expand action camera"></button>
+<div id="launchPanel" hidden><div>CATAPULT 01 &nbsp; / &nbsp; CLEAR TO LAUNCH</div><button id="launchBtn" class="primary">Launch <span>Space</span></button></div>
+<div id="touch" hidden>
+    <div id="stick"><i></i></div>
+    <button data-key="ShiftLeft">Boost</button><button data-key="KeyX">Flares</button>
+    <button data-key="KeyF">Missile</button><button data-key="Space">Gun</button>
+    <button id="pauseButton" aria-label="Pause">Ⅱ</button>
+    <button data-key="KeyC" id="camBtn">View</button>
+    <button data-key="KeyH" id="assistBtn">Assist</button>
+    <button data-key="KeyG" id="gearBtn">Gear</button>
+    <button id="mapBtn">Map</button>
+    <button data-key="KeyH" id="guideBtn">Guide</button>
+    <button data-key="KeyJ" id="ejectBtn" hidden>Hold eject</button>
+    <button data-key="KeyB" id="baseBtn" hidden>Land</button>
+    <button data-key="KeyZ" id="ordersBtn" hidden>Orders</button>
+    <button data-key="Space" id="signalBtn" hidden>Signal</button>
+</div>
+<button id="fieldLaunch" class="primary" hidden>Take off <span>Space</span></button>
+<div id="loading" role="status"><svg><use href="#insignia"/></svg><span>Initializing flight systems</span></div>
+<!-- Kloppenheim 06 (Pure Sky), Greg Zaal and Jarod Guest / Poly Haven, CC0.
+https://polyhaven.com/a/kloppenheim_06_puresky
+Cliff Side, Aerial Grass Rock and Aerial Rocks 02, Poly Haven (CC0).
+https://polyhaven.com/a/cliff_side
+https://polyhaven.com/a/aerial_grass_rock
+https://polyhaven.com/a/aerial_rocks_02
+Sound edits from Freesound, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+Engine and flight
+C-V https://freesound.org/s/704945/   m_cel https://freesound.org/s/534856/
+qubodup https://freesound.org/s/205581/   JoanCalsina https://freesound.org/s/851222/
+unfa https://freesound.org/s/168078/
+Weapons and impacts
+Cymeon https://freesound.org/s/205901/   ken788 https://freesound.org/s/386780/
+SamsterBirdies https://freesound.org/s/377246/   Jacco18 https://freesound.org/s/428360/
+qubodup https://freesound.org/s/854476/   Lunardrive https://freesound.org/s/48980/
+unfa https://freesound.org/s/609588/   Rudmer_Rotteveel https://freesound.org/s/336011/
+Weather and water
+TRP https://freesound.org/s/567945/   eRobb4 https://freesound.org/s/344464/
+rombart https://freesound.org/s/186748/
+The MIT License
+
+Copyright © 2010-2023 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+ -->
+<script src="three.min.js"></script>
+<script src="afterburn.js"></script></body></html>
