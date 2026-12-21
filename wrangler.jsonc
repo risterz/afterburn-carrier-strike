@@ -1,6 +1,6 @@
-{
+﻿{
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "publish",
+  "name": "afterburn-carrier-strike",
   "compatibility_date": "2026-12-16",
   "observability": {
     "enabled": true
@@ -9,3 +9,4 @@
     "directory": "."
   }
 }
+
